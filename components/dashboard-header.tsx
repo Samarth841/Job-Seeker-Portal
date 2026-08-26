@@ -141,12 +141,6 @@ export default function DashboardHeader({ darkMode = true }: DashboardHeaderProp
             <Link href="/about-us" className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
               About Us
             </Link>
-            <Link
-              href="/mentor-connect/meeting"
-              className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-            >
-              Mentor Connect
-            </Link>
           </nav>
 
           {/* User Menu & Notifications */}

@@ -1,84 +1,12 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import LoginForm from "@/components/login-form"
 import OpportunitiesList from "@/components/opportunities-list"
-import Link from "next/link"
+import { ArrowRight, Sparkles } from "lucide-react"
 
 export default function Home() {
-  return (
-    <div className="flex min-h-screen flex-col md:flex-row bg-black">
-      {/* Image Section (60%) */}
-      <div className="relative w-full md:w-3/5 bg-gradient-to-br from-gray-900 to-black">
-        <div className="absolute inset-0 bg-blue-500/5 backdrop-blur-sm"></div>
-        <div className="relative h-full flex flex-col">
-          {/* Logo and Navigation */}
-          <header className="flex justify-between items-center p-6">
-            <nav className="flex space-x-2">
-              <Button variant="default" className="bg-blue-700 hover:bg-blue-800">
-                Home
-              </Button>
-              <Link href="/about-us">
-                <Button variant="ghost" className="text-gray-300 hover:text-white hover:bg-gray-800">
-                  About Us
-                </Button>
-              </Link>
-            </nav>
-            <div className="flex items-center">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/job-UvFN1XAEhNf1e4wSdWuCqWIanRj5d7.webp"
-                alt="Career Glimpse Logo"
-                width={120}
-                height={40}
-                className="object-contain"
-              />
-            </div>
-          </header>
-
-          {/* Main Image Content */}
-          <div className="flex-1 flex items-center justify-center p-8">
-            <div className="max-w-xl">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/job-UvFN1XAEhNf1e4wSdWuCqWIanRj5d7.webp"
-                alt="Job Seeker Illustration"
-                width={600}
-                height={500}
-                className="object-contain drop-shadow-xl animate-float"
-                priority
-              />
-              <div className="mt-8 space-y-4">
-                <h1 className="text-4xl font-bold text-white animate-fadeIn">Find Your Dream Job</h1>
-                <p className="text-lg text-gray-300 animate-fadeIn animation-delay-200">
-                  Connect with top employers and discover opportunities that match your skills and aspirations.
-                </p>
-                <Button
-                  className="bg-blue-700 hover:bg-blue-800 animate-fadeIn animation-delay-300"
-                  onClick={() => (document.getElementById("opportunities-dialog") as HTMLDialogElement | null)?.showModal()}
-                >
-                  Explore Opportunities
-                </Button>
-
-                <dialog id="opportunities-dialog" className="modal backdrop:bg-black/50 backdrop:backdrop-blur-sm">
-                  <OpportunitiesList />
-                </dialog>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Login Section (40%) */}
-      <div className="w-full md:w-2/5 bg-black flex items-center justify-center p-8">
-        <div className="w-full max-w-md space-y-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-white">Welcome Back</h2>
-            <p className="mt-2 text-gray-400">Sign in to access your job seeker account</p>
-          </div>
-
-          <LoginForm />
-        </div>
-      </div>
-    </div>
-  )
+  return <main className="flex min-h-screen flex-col bg-background lg:flex-row"><section className="relative flex min-h-[620px] flex-1 flex-col overflow-hidden border-b border-border/70 bg-secondary/30 px-6 py-6 sm:px-10 lg:min-h-screen lg:border-b-0 lg:border-r lg:px-14"><div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" /><header className="relative flex items-center justify-between"><Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-wide"><span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Sparkles /></span>Career Glimpse</Link><nav className="flex items-center gap-1"><Button variant="secondary" size="sm">Home</Button><Link href="/about-us"><Button variant="ghost" size="sm">About us</Button></Link></nav></header><div className="relative flex flex-1 items-center py-12"><div className="max-w-2xl"><div className="mb-8 flex justify-center lg:justify-start"><Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/job-UvFN1XAEhNf1e4wSdWuCqWIanRj5d7.webp" alt="Career Glimpse career planning illustration" width={520} height={370} className="max-h-72 w-auto object-contain drop-shadow-2xl sm:max-h-80" priority /></div><p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-primary">Your next chapter starts here</p><h1 className="max-w-xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">Find work that moves you forward.</h1><p className="mt-5 max-w-lg text-pretty text-base leading-7 text-muted-foreground sm:text-lg">Connect with leading employers, sharpen your skills, and turn your career goals into a clear plan.</p><Button className="mt-8" onClick={() => (document.getElementById("opportunities-dialog") as HTMLDialogElement | null)?.showModal()}>Explore opportunities <ArrowRight data-icon="inline-end" /></Button><dialog id="opportunities-dialog" className="modal opportunities-dialog backdrop:bg-black/50"><OpportunitiesList /></dialog></div></div></section><section className="flex w-full items-center justify-center px-6 py-14 sm:px-10 lg:w-[440px] lg:px-12"><div className="w-full max-w-sm"><div className="mb-8"><p className="text-sm font-medium text-primary">Welcome back</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">Continue your journey.</h2><p className="mt-2 leading-6 text-muted-foreground">Sign in to access your job seeker account.</p></div><LoginForm /></div></section></main>
 }
